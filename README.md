@@ -1,3 +1,30 @@
+# Pengumpulan Tugas DevSecOps: Rahadyan Danang S.P (3126640054)
+
+Daftar laporan praktikum dan tugas pada folder [`Rahadyan Danang S.P - 3126640054`](Rahadyan%20Danang%20S.P%20-%203126640054/).
+
+| Bab | Judul | Minggu |
+| --- | --- | --- |
+| 1 | [Fondasi Teoretis dan Kerangka Kerja DevSecOps](Rahadyan%20Danang%20S.P%20-%203126640054/Praktikum%201/LAPORAN%20PRAKTIKUM%20BAB%201%20.md) | 1 |
+| 2 | [Konsep Container dan Instalasi Docker](Rahadyan%20Danang%20S.P%20-%203126640054/Praktikum%202/Laporan%20Praktikum%202.md) | 2 |
+| 3 | [Docker Network, Volume, Bind Mount, tmpfs, dan Compose](Rahadyan%20Danang%20S.P%20-%203126640054/Praktikum%203/Laporan-Praktikum-03-devsecops.md) | 3 |
+| 4 | [Web Service Container: Apache, Nginx, Reverse Proxy, dan TLS](Rahadyan%20Danang%20S.P%20-%203126640054/Praktikum%204/laporan-praktikum-bab-04-devsecops.md) | 4 |
+| 5 | [Database Service di Docker: PostgreSQL](Rahadyan%20Danang%20S.P%20-%203126640054/Praktikum%205/Laporan-Praktikum-05-devsecops.md) | 5 |
+| 6 | [Centralized Logging dengan Fluent Bit dan PostgreSQL](Rahadyan%20Danang%20S.P%20-%203126640054/Praktikum%206/TUGAS_6_Rahadyan%20Danang%20S.P_3126640054.md) ([Studi Kasus PMB](Rahadyan%20Danang%20S.P%20-%203126640054/Praktikum%206/TUGAS_6_Rahadyan%20Danang%20S.P_3126640054.md#bab-06--studi-kasus-pmb)) | 6 |
+| 7 | [Monitoring Resource dengan Prometheus, cAdvisor, Node Exporter, dan Grafana](Rahadyan%20Danang%20S.P%20-%203126640054/Praktikum%207/laporan-bab-7.md) | 7 |
+| UTS | [Proyek UTS Kelompok 4: Axon Sales Dashboard](Rahadyan%20Danang%20S.P%20-%203126640054/UTSDEVOPSKEL4/README.md) | 8 |
+| 8 | [Docker Security: Hardening, Secrets, Trivy, dan Private Registry](Rahadyan%20Danang%20S.P%20-%203126640054/Praktikum%208/laporan-bab-8.md) | 9 |
+| 9 | Identity and Access Management dengan Keycloak di Docker *(belum dikumpulkan)* | 10 |
+| 10 | CI/CD Pipeline dengan Docker: Gitea, Drone CI, Registry, dan Deploy *(belum dikumpulkan)* | 11 |
+| 11 | Security Requirements dan Threat Modeling *(belum dikumpulkan)* | 13 |
+| 12 | Secure Coding, SAST, dan Secret Scanning *(belum dikumpulkan)* | 13 |
+| 13 | SCA, SBOM, dan Tata Kelola Dependensi *(belum dikumpulkan)* | 13 |
+| 14 | Secure Build, Image Scanning, Signing, dan Provenance *(belum dikumpulkan)* | 12 |
+| 15 | DAST, API Security Testing, dan Security Regression *(belum dikumpulkan)* | 14 |
+| 16 | Policy-as-Code, Runtime Security, dan Respons Insiden *(belum dikumpulkan)* | 14 |
+| 17 | Studi Kasus Terpadu: Platform Web Terkontainerisasi yang Aman dan Teramati *(belum dikumpulkan)* | 15 |
+
+---
+
 # Materi Ajar — DevOps (DevSecOps Terintegrasi)
 
 Program Studi D4 Teknik Informatika — Politeknik Elektronika Negeri Surabaya (PENS).
