@@ -6,7 +6,7 @@ Disusun untuk Memenuhi Matakuliah Workshop Devops
 
 Dosen Pengampu : Dr. Ferry Astika Saputra, ST, M.Sc
 
-![](images/image_001.png)
+<img src="images/image_001.png" width="391" height="372" alt="">
 
 Oleh :
 
@@ -68,7 +68,7 @@ Setelah menyelesaikan praktikum Bab 6, mahasiswa/pembaca diharapkan mampu:
 
 ### Struktur Projek
 
-![](images/image_002.png)
+<img src="images/image_002.png" width="274" height="369" alt="">
 
 **Menyiapkan direktori kerja**
 * Buat direktori dan masuk ke direktori yang sudah dibuat
@@ -81,15 +81,15 @@ Setelah menyelesaikan praktikum Bab 6, mahasiswa/pembaca diharapkan mampu:
 
 Duplikasi file .env.example menjadi .env. Kemudian jalankan perintah `chmod 600 .env` untuk mengubah hak akses file menjadi hanya bisa dibaca dan ditulis oleh pemiliknya (*read/write only by owner*).
 
-**![](images/image_003.png)**
+<img src="images/image_003.png" width="264" height="83" alt="">
 
 Isi .gitignore sebagai berikut
 
-**![](images/image_004.png)**
+<img src="images/image_004.png" width="97" height="64" alt="">
 
 * Buat file compose.yaml
 
-![](images/image_005.png)
+<img src="images/image_005.png" width="512" height="460" alt="">
 
 1. `postgres-db` (Database Penyimpan Log)
 
@@ -107,7 +107,7 @@ Service ini bertindak sebagai media penyimpanan akhir (*data sink*) untuk data l
 
 `healthcheck`: Memastikan PostgreSQL benar-benar siap menerima koneksi sebelum service lain yang bergantung padanya mulai berjalan.
 
-![](images/image_006.png)
+<img src="images/image_006.png" width="551" height="406" alt="">
 
 2. `fluent-bit` (Log Processor & Forwarder)
 
@@ -125,9 +125,9 @@ Service ini bertindak sebagai "jembatan" atau pengumpul log terpusat.
 
 `security_opt: no-new-privileges:true`: Fitur pengamanan untuk mencegah proses di dalam kontainer mendapatkan hak akses lebih tinggi (*escalation*).
 
-![](images/image_007.png)
+<img src="images/image_007.png" width="744" height="407" alt="">
 
-![](images/image_008.png)
+<img src="images/image_008.png" width="780" height="367" alt="">
 
 3. `generator-auth`, `generator-api`, & `generator-worker` (Mock Applications)
 
@@ -149,7 +149,7 @@ Tiga service ini berfungsi sebagai penghasil log buatan untuk mensimulasikan lin
 
 `tag: "docker.{{.Name}}"`: Memberi label/penanda asal nama kontainer pada setiap baris log.
 
-![](images/image_009.png)
+<img src="images/image_009.png" width="706" height="500" alt="">
 
 ### PEMBUATAN SKRIP
 
@@ -159,7 +159,7 @@ membuat objek database dengan nama dan tipe kolom yang sesuai kontrak plugin Pos
 
 |  |  |
 | --- | --- |
-| ![](images/image_010.png) | ![](images/image_011.png) |
+| <img src="images/image_010.png" width="380" height="458" alt=""> | <img src="images/image_011.png" width="380" height="478" alt=""> |
 
 - `set -Eeuo pipefail`: Standar keamanan Bash (*strict mode*). Script langsung berhenti jika ada perintah yang gagal, variabel belum didefinisikan, atau terjadi error dalam pipeline.
   + `Validasi variabel environtment harus terisi, jika tidak terpenuhi skrip akan dibatalkan`
@@ -181,7 +181,7 @@ File konfigurasi inti yang mengatur alur kerja data Fluent Bit untuk menerima pr
 
 |  |  |
 | --- | --- |
-| ![](images/image_012.png) | ![](images/image_013.png) |
+| <img src="images/image_012.png" width="380" height="493" alt=""> | <img src="images/image_013.png" width="334" height="104" alt=""> |
 
 Service : Pengaturan global
 
@@ -209,7 +209,7 @@ Output : Menyimpan kedalam database dan menampilakn stdout
 
 |  |  |
 | --- | --- |
-| ![](images/image_014.png) | ![](images/image_015.png) |
+| <img src="images/image_014.png" width="380" height="394" alt=""> | <img src="images/image_015.png" width="380" height="293" alt=""> |
 
 Kumpulan query analitik untuk verifikasi integritas data log:
 
@@ -222,7 +222,7 @@ Kumpulan query analitik untuk verifikasi integritas data log:
 * **Query Retensi (Komentar):** Mencontohkan perintah pembersihan data log yang berumur lebih dari 7 hari (CURRENT\_TIMESTAMP - INTERVAL '7 days') (querry detail pada latihan mandiri retensi)
   + **Generate-log.sh** : Otomatisasi pengujian produksi log
 
-![](images/image_016.png)
+<img src="images/image_016.png" width="511" height="515" alt="">
 
 - - `cd "$(dirname "$0")/.."` berfungsi untuk mengubah direktori kerja (*current working directory*) ke direktori induk (*parent directory*) dari lokasi berkas skrip Bash itu disimpan.
     - Memastikan file `.env` ada di root direktori.
@@ -234,7 +234,7 @@ Kumpulan query analitik untuk verifikasi integritas data log:
 
 |  |  |
 | --- | --- |
-| ![](images/image_017.png) | ![](images/image_018.png) |
+| <img src="images/image_017.png" width="380" height="459" alt=""> | <img src="images/image_018.png" width="380" height="332" alt=""> |
 
 - count\_rows(): Fungsi helper yang menjalankan query SQL untuk menghitung jumlah baris di tabel logs.fluentbit.
   + Menyimpan jumlah log awal (before).
@@ -269,7 +269,7 @@ Menguji validitas sintaks file konfigurasi Fluent Bit dengan *dry run* secara te
 
 * docker compose run --rm --no-deps fluent-bit --dry-run --config=/fluent-bit/etc/fluent-bit.conf
 
-![](images/image_019.png)
+<img src="images/image_019.png" width="458" height="336" alt="">
 
 Haha
 
@@ -281,7 +281,7 @@ Menjalankan script pembuat generate log, menunggu selama 25 detik agar seluruh l
 * sleep 25
 * docker compose ps –all
 
-![](images/image_020.png)![](images/image_021.png)
+<img src="images/image_020.png" width="780" height="213" alt=""><img src="images/image_021.png" width="780" height="75" alt="">
 
 * Memeriksa Monitoring fluent bit
 
@@ -290,7 +290,7 @@ Melakukan HTTP request secara *silent* `curl –fsS` namun menampilkan pesan jik
 * curl -fsS <http://127.0.0.1:2020/api/v1/health>
 * curl -fsS <http://127.0.0.1:2020/api/v1/metrics>
 
-![](images/image_022.png)
+<img src="images/image_022.png" width="780" height="126" alt="">
 
 * Verifikasi record postgree
 
@@ -302,7 +302,7 @@ Memuat seluruh variabel dari file `.env` ke dalam environment shell aktif dengan
 
 Mengeksekusi script SQL analisis ke dalam container `postgres-db` melalui standar input (`< queries/analysis.sql`). Opsi `-T` menonaktifkan pseudo-TTY agar output bersih dari karakter kontrol terminal.
 
-![](images/image_023.png)![](images/image_024.png)
+<img src="images/image_023.png" width="780" height="369" alt=""><img src="images/image_024.png" width="780" height="421" alt="">
 
 * Uji buffering dan pemulihan
 
@@ -310,23 +310,23 @@ Menjalankan skenario uji ketahanan: mematikan database, memicu pembuatan log, me
 
 * ./scripts/test-buffering.sh
 
-![](images/image_025.png)
+<img src="images/image_025.png" width="460" height="193" alt="">
 
-![](images/image_026.png)
+<img src="images/image_026.png" width="460" height="199" alt="">
 
 Membaca 200 baris terakhir log Fluent Bit untuk melihat catatan percobaan ulang (*retrying output*) saat database sempat mati. Kemudian memastikan named volume flb-storage dan pg-data terdaftar di Docker host.
 
-![](images/image_027.png)
+<img src="images/image_027.png" width="780" height="486" alt="">
 
-![](images/image_028.png)
+<img src="images/image_028.png" width="780" height="343" alt="">
 
-![](images/image_029.png)
+<img src="images/image_029.png" width="556" height="86" alt="">
 
 #### Pengecekan Tipe Data
 
 Fungsi bawaan PostgreSQL `pg_typeof(data)` digunakan untuk memvalidasi secara pasti bahwa kolom `data` benar-benar bertipe `jsonb`, bukan teks biasa (*plain text*), membuktikan bahwa log disimpan dalam format terstruktur.
 
-![](images/image_030.png)
+<img src="images/image_030.png" width="584" height="150" alt="">
 
 ### EVALUASI MANDIRI
 
@@ -336,8 +336,8 @@ Menambahkan perubahan pada compose.yaml dengan memodifikasi kode pada bagian gen
 
 |  |  |
 | --- | --- |
-| ![](images/image_031.png) | ![](images/image_032.png) |
-| ![](images/image_033.png) | ![](images/image_034.png) |
+| <img src="images/image_031.png" width="380" height="198" alt=""> | <img src="images/image_032.png" width="380" height="192" alt=""> |
+| <img src="images/image_033.png" width="380" height="226" alt=""> | <img src="images/image_034.png" width="380" height="138" alt=""> |
 
 Menyisipkan atribut korelasi transaksi seragam bernama `request_id` ke dalam payload log setiap kali mikroservis memproses transaksi. Dengan adanya ID unik bersama ini, tim dapat merekonstruksi garis waktu kronologis suatu permintaan lintas servis (*end-to-end distributed tracing*). Setelah melakukan perubahan kode, jalankan *./scripts/generate-logs.sh*
 
@@ -349,7 +349,7 @@ Alur data :
 * Anda menjalankan kueri verifikasi untuk melihat 3 log tersebut berkorelasi secara kronologis:
 * Kemudian lakukan querry pengetasan
 
-![](images/image_035.png)
+<img src="images/image_035.png" width="780" height="204" alt="">
 
 #### Soal 2: Parsing JSON Terstruktur & Negative Testing
 
@@ -357,21 +357,21 @@ Mengonfigurasi filter `parser` di Fluent Bit dengan parser `json` bawaan `/fluen
 
 |  |  |
 | --- | --- |
-| ![](images/image_036.png) | ![](images/image_037.png) |
+| <img src="images/image_036.png" width="380" height="195" alt=""> | <img src="images/image_037.png" width="196" height="114" alt=""> |
 
 Stream log masuk ke Fluent Bit, kemudian Filter parser mengecek key `log`. Jika berformat JSONB valid, propertinya diekstrak ke level root, Jika bukan JSONB, fallback `Reserve_Data` menyimpan teks asli apa adanya ke kolom `data.log` tanpa membuat sistem crash.
 
 Setelah itu rerun fluent-bit dengan *docker compose restart fluent-bit*
 
-![](images/image_038.png)
+<img src="images/image_038.png" width="548" height="55" alt="">
 
 Rerun lagi generator dan lakukan uji querry negatif
 
 *./scripts/generate-logs.sh*
 
-*![](images/image_039.png)*
+<img src="images/image_039.png" width="395" height="90" alt="">
 
-![](images/image_040.png)![](images/image_041.png)
+<img src="images/image_040.png" width="693" height="215" alt=""><img src="images/image_041.png" width="696" height="154" alt="">
 
 #### Soal 3: Canary Token & Filter Redaction (Data Masking)
 
@@ -385,7 +385,7 @@ Kegunaan dalam Ekosistem Docker & Fluent Bit: Lua digunakan oleh Fluent Bit seba
 
 **Penggunaan Lua agar bisa menyensor rahasia dengan memotong token di tengah kalimat dan otomatis menyisir seluruh field tanpa perlu tahu nama kolomnya.**
 
-**![](images/image_042.png)**
+<img src="images/image_042.png" width="453" height="262" alt="">
 
 **Inisialisasi Fungsi:** Membuka fungsi `redact_canary` yang menerima `tag`, `timestamp`, dan `record` (JSON log) dari Fluent Bit, serta mengatur indikator status perubahan `modified = false`.
 
@@ -399,17 +399,17 @@ Kegunaan dalam Ekosistem Docker & Fluent Bit: Lua digunakan oleh Fluent Bit seba
 
 Tambahkan konfigurasi lua pada compose.yaml dan fluent-bit.conf
 
-![](images/image_043.png)
+<img src="images/image_043.png" width="431" height="186" alt="">
 
-![](images/image_044.png)
+<img src="images/image_044.png" width="318" height="95" alt="">
 
 Setelah itu re run kembali script helper *docker compose up -d fluent-bit*
 
 Kemudian jalankan querry berikut
 
-![](images/image_045.png)
+<img src="images/image_045.png" width="693" height="97" alt="">
 
-![](images/image_046.png)
+<img src="images/image_046.png" width="637" height="157" alt="">
 
 * Kontainer uji mengirim payload berisi CANARY\_SECRET\_TOKEN\_XYZ999.
 * Filter Lua mencegat paket log di memori sebelum dialirkan ke output.
@@ -432,7 +432,7 @@ Adapun potensi selisih yang mungkin terjadi pada sistem produksi nyata umumnya d
 * **Flush Interval Delay:** Jeda waktu flush 1 detik di mana log sudah diterima di RAM Fluent Bit namun belum sempat di-commit ke database saat query dicek seketika.
 * **Buffer Exhaustion:** Batas storage.total\_limit\_size (256MB) terlampaui saat database mengalami downtime dalam waktu yang sangat lama sehingga log baru ditolak.
 
-![](images/image_047.png)![](images/image_048.png)
+<img src="images/image_047.png" width="749" height="36" alt=""><img src="images/image_048.png" width="680" height="152" alt="">
 
 #### Soal 5: Kebijakan Retensi 7 Hari
 
@@ -440,13 +440,13 @@ Menerapkan *Declarative Range Partitioning* berdasarkan kolom `time`. Menghapus 
 
 Menambahkan perubahan pada 01-init-logging.sh menjadi **Partitioned Table + Default Partition**
 
-![](images/image_049.png)
+<img src="images/image_049.png" width="346" height="278" alt="">
 
 Kemudian membuat skrip untuk otomasi retention.sh
 
 |  |  |
 | --- | --- |
-| ![](images/image_050.png) | ![](images/image_051.png) |
+| <img src="images/image_050.png" width="380" height="392" alt=""> | <img src="images/image_051.png" width="380" height="173" alt=""> |
 
 * Setiap tengah malam menggunakan cron, scripts/retention.sh dijalankan.
 * Skrip membuat partisi tanggal esok hari (logs.fluentbit\_YYYY\_MM\_DD) terlebih dahulu sehingga Fluent Bit selalu memiliki wadah untuk menulis log.
@@ -492,51 +492,51 @@ Log yang tidak disaring berpotensi membocorkan rahasia penting perusahaan atau m
 
 Inisialisasi dilakukan menggunakan skrip ./scripts/setup.sh yang secara otomatis membuat berkas .env dengan kredensial database acak dan session secret unik. Selanjutnya, berkas ./scripts/validate.sh dijalankan untuk memvalidasi sintaks Compose, skrip shell, serta unit test modul redaction.
 
-**![](images/image_052.png)**
+<img src="images/image_052.png" width="780" height="297" alt="">
 
 * Jalankan container
 
-![](images/image_053.png)
+<img src="images/image_053.png" width="757" height="194" alt="">
 
 * Jalankan docker compose ps
 
-**![](images/image_054.png)**
+<img src="images/image_054.png" width="780" height="257" alt="">
 
 * Tes service yang berjalan menggunakan endpoint
 
-![](images/image_055.png)
+<img src="images/image_055.png" width="753" height="261" alt="">
 
 * Akses endpoint <http://127.0.0.1:8080/login>
 
-![](images/image_056.png)
+<img src="images/image_056.png" width="730" height="616" alt="">
 
 * Daftarkan Mahasigma dengan menggunakan skrip ./scripts/demo-normal.sh
 
-**![C:\Users\LENOVO\AppData\Local\Microsoft\Windows\INetCache\Content.Word\test skrip normal.png](images/image_057.png)**
+<img src="images/image_057.png" width="745" height="302" alt="test skrip normal.png">
 
 * Menjalankan skenario insiden
 
-![](images/image_058.png)
+<img src="images/image_058.png" width="741" height="251" alt="">
 
 * Setelah itu lakukan simulasi via browser dengan menambahkan data peserta didik baru
 
-![](images/image_059.png)
+<img src="images/image_059.png" width="780" height="401" alt="">
 
 * Kemudian lakukan verifikasi
 
-![](images/image_060.png)
+<img src="images/image_060.png" width="780" height="333" alt="">
 
 * Matikan mode insiden
 
-![](images/image_061.png)
+<img src="images/image_061.png" width="738" height="157" alt="">
 
 * Melakukan penelusuran requeest id
 
-![](images/image_062.png)
+<img src="images/image_062.png" width="780" height="262" alt="">
 
-![](images/image_063.png)
+<img src="images/image_063.png" width="780" height="504" alt="">
 
-![](images/image_064.png)
+<img src="images/image_064.png" width="776" height="464" alt="">
 
 | **No** | **Service** | **Event Name** | **Severity** | **Attempt** | **Error Code** | **Uraian Kronologis Kejadian** |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -549,16 +549,16 @@ Inisialisasi dilakukan menggunakan skrip ./scripts/setup.sh yang secara otomatis
 
 * Uji test buffering dan resilensi
 
-![](images/image_065.png)![](images/image_066.png)
+<img src="images/image_065.png" width="753" height="433" alt=""><img src="images/image_066.png" width="748" height="206" alt="">
 
 * Menjalankan verify.sh
 
-![](images/image_067.png)
+<img src="images/image_067.png" width="744" height="368" alt="">
 
 * Test Redaction
 
-![](images/image_068.png)
+<img src="images/image_068.png" width="746" height="251" alt="">
 
 * Tes Evidence
 
-![](images/image_069.png)
+<img src="images/image_069.png" width="757" height="85" alt="">
