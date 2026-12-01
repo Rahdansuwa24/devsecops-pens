@@ -13,15 +13,6 @@ Daftar laporan praktikum dan tugas pada folder [`Rahadyan Danang S.P - 312664005
 | 6 (PMB) | [Studi Kasus Bab 06 PMB](Rahadyan%20Danang%20S.P%20-%203126640054/Praktikum%206/TUGAS_6_Rahadyan%20Danang%20S.P_3126640054.md#bab-06--studi-kasus-pmb) | 6 |
 | 7 | [Monitoring Resource dengan Prometheus, cAdvisor, Node Exporter, dan Grafana](Rahadyan%20Danang%20S.P%20-%203126640054/Praktikum%207/laporan-bab-7.md) | 7 |
 | 8 | [Docker Security: Hardening, Secrets, Trivy, dan Private Registry](Rahadyan%20Danang%20S.P%20-%203126640054/Praktikum%208/laporan-bab-8.md) | 9 |
-| 9 | Identity and Access Management dengan Keycloak di Docker *(belum dikumpulkan)* | 10 |
-| 10 | CI/CD Pipeline dengan Docker: Gitea, Drone CI, Registry, dan Deploy *(belum dikumpulkan)* | 11 |
-| 11 | Security Requirements dan Threat Modeling *(belum dikumpulkan)* | 13 |
-| 12 | Secure Coding, SAST, dan Secret Scanning *(belum dikumpulkan)* | 13 |
-| 13 | SCA, SBOM, dan Tata Kelola Dependensi *(belum dikumpulkan)* | 13 |
-| 14 | Secure Build, Image Scanning, Signing, dan Provenance *(belum dikumpulkan)* | 12 |
-| 15 | DAST, API Security Testing, dan Security Regression *(belum dikumpulkan)* | 14 |
-| 16 | Policy-as-Code, Runtime Security, dan Respons Insiden *(belum dikumpulkan)* | 14 |
-| 17 | Studi Kasus Terpadu: Platform Web Terkontainerisasi yang Aman dan Teramati *(belum dikumpulkan)* | 15 |
 | UTS | [Proyek UTS Kelompok 4: Axon Sales Dashboard](Rahadyan%20Danang%20S.P%20-%203126640054/UTSDEVOPSKEL4/README.md) | 8 |
 
 ---
