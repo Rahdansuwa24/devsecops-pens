@@ -9,9 +9,9 @@ Daftar laporan praktikum dan tugas pada folder [`Rahadyan Danang S.P - 312664005
 | 3 | [Docker Network, Volume, Bind Mount, tmpfs, dan Compose](Rahadyan%20Danang%20S.P%20-%203126640054/Praktikum%203/Laporan-Praktikum-03-devsecops.md) | 3 |
 | 4 | [Web Service Container: Apache, Nginx, Reverse Proxy, dan TLS](Rahadyan%20Danang%20S.P%20-%203126640054/Praktikum%204/laporan-praktikum-bab-04-devsecops.md) | 4 |
 | 5 | [Database Service di Docker: PostgreSQL](Rahadyan%20Danang%20S.P%20-%203126640054/Praktikum%205/Laporan-Praktikum-05-devsecops.md) | 5 |
-| 6 | [Centralized Logging dengan Fluent Bit dan PostgreSQL](Rahadyan%20Danang%20S.P%20-%203126640054/Praktikum%206/TUGAS_6_Rahadyan%20Danang%20S.P_3126640054.md) ([Studi Kasus PMB](Rahadyan%20Danang%20S.P%20-%203126640054/Praktikum%206/TUGAS_6_Rahadyan%20Danang%20S.P_3126640054.md#bab-06--studi-kasus-pmb)) | 6 |
+| 6 | [Centralized Logging dengan Fluent Bit dan PostgreSQL](Rahadyan%20Danang%20S.P%20-%203126640054/Praktikum%206/TUGAS_6_Rahadyan%20Danang%20S.P_3126640054.md) | 6 |
+| 6 (PMB) | [Studi Kasus Bab 06 PMB](Rahadyan%20Danang%20S.P%20-%203126640054/Praktikum%206/TUGAS_6_Rahadyan%20Danang%20S.P_3126640054.md#bab-06--studi-kasus-pmb) | 6 |
 | 7 | [Monitoring Resource dengan Prometheus, cAdvisor, Node Exporter, dan Grafana](Rahadyan%20Danang%20S.P%20-%203126640054/Praktikum%207/laporan-bab-7.md) | 7 |
-| UTS | [Proyek UTS Kelompok 4: Axon Sales Dashboard](Rahadyan%20Danang%20S.P%20-%203126640054/UTSDEVOPSKEL4/README.md) | 8 |
 | 8 | [Docker Security: Hardening, Secrets, Trivy, dan Private Registry](Rahadyan%20Danang%20S.P%20-%203126640054/Praktikum%208/laporan-bab-8.md) | 9 |
 | 9 | Identity and Access Management dengan Keycloak di Docker *(belum dikumpulkan)* | 10 |
 | 10 | CI/CD Pipeline dengan Docker: Gitea, Drone CI, Registry, dan Deploy *(belum dikumpulkan)* | 11 |
@@ -22,6 +22,7 @@ Daftar laporan praktikum dan tugas pada folder [`Rahadyan Danang S.P - 312664005
 | 15 | DAST, API Security Testing, dan Security Regression *(belum dikumpulkan)* | 14 |
 | 16 | Policy-as-Code, Runtime Security, dan Respons Insiden *(belum dikumpulkan)* | 14 |
 | 17 | Studi Kasus Terpadu: Platform Web Terkontainerisasi yang Aman dan Teramati *(belum dikumpulkan)* | 15 |
+| UTS | [Proyek UTS Kelompok 4: Axon Sales Dashboard](Rahadyan%20Danang%20S.P%20-%203126640054/UTSDEVOPSKEL4/README.md) | 8 |
 
 ---
 
