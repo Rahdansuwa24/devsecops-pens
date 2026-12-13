@@ -919,6 +919,7 @@ docker compose config --quiet
 ```
 
 **Bukti Eksekusi:**
+
 ![Izin Eksekusi dan Validasi Statis](images/izin_eksekusi_dan_validasi_statis.png)
 
 *Penjelasan Output:* Seluruh perintah `chmod +x`, `bash -n`, `py_compile`, dan `docker compose config --quiet` selesai tanpa pesan galat (exit code `0`), menandakan tidak ada kesalahan sintaks pada skrip maupun konfigurasi.
@@ -946,6 +947,7 @@ chmod 444 secrets/app_secret.txt
 ```
 
 **Bukti Eksekusi Pembuatan Secret, Sertifikat, dan Akun Registry:**
+
 ![Pembuatan Secret dan Aset Registry 1](images/secret_certificate_registry_1.png)
 
 ![Pembuatan Secret dan Aset Registry 2](images/secret_certificate_registry_2.png)
@@ -963,6 +965,7 @@ stat -c '%a %n' secrets secrets/app_secret.txt \
 ```
 
 **Bukti Verifikasi Mode File:**
+
 ![Verifikasi Mode File Aset Registry dan Secret](images/secret_certificate_registry_verif.png)
 
 *Penjelasan Output:* Seluruh direktori induk (`secrets`, `registry`, `registry/certs`, `registry/auth`) bermode `700`, `domain.crt` bermode `644`, dan file sensitif (`app_secret.txt`, `domain.key`, `htpasswd`) bermode `444`.
@@ -984,6 +987,7 @@ openssl x509 \
 ```
 
 **Bukti Verifikasi SAN dan Masa Berlaku Sertifikat:**
+
 ![Verifikasi SAN dan Masa Berlaku Sertifikat](images/secret_certificate_registry_SAN.png)
 
 *Penjelasan Output:* Sertifikat self-signed (`CN=localhost, O=DevSecOps Lab`) berlaku 1 tahun (`Dec 1 2026`–`Dec 1 2027 GMT`) dengan SAN `DNS:localhost, IP Address:127.0.0.1`.
@@ -1009,6 +1013,7 @@ docker info --format '{{json .RegistryConfig.InsecureRegistryCIDRs}}'
 ```
 
 **Bukti Eksekusi:**
+
 ![Validasi TLS Docker Engine](images/validasi_tls.png)
 
 *Penjelasan Output:* Output `["::1/128","127.0.0.0/8"]` membuktikan Docker Engine menganggap loopback sebagai *insecure registry*, sehingga validasi TLS harus dibuktikan lewat `curl` pada langkah F.
@@ -1034,6 +1039,7 @@ docker compose ps
 ```
 
 **Bukti Build dan Status Service:**
+
 ![Build Project dan Status Container](images/build_project.png)
 
 *Penjelasan Output:* Image `pens-web:1.0` selesai dibangun, lalu `app` dan `registry` berjalan pada port loopback (`127.0.0.1:8088` dan `127.0.0.1:5000`) dengan status `bab-8-app-1` `Up (healthy)`.
@@ -1049,6 +1055,7 @@ curl --fail --silent --show-error \
 ```
 
 **Bukti Verifikasi Response Aplikasi:**
+
 ![Validasi Response Aplikasi](images/build_project_validasi.png)
 
 *Penjelasan Output:* Endpoint `/` mengembalikan `uid: 10001`, `gid: 10001`, `secret_ready: true`, dan `status: "running"`.
@@ -1073,6 +1080,7 @@ Output harus menunjukkan `uid` dan `gid` bernilai `10001`, serta `secret_ready` 
 ```
 
 **Bukti Eksekusi Negative Test Hardening:**
+
 ![Negative Test Hardening](images/negative_test_hardening.png)
 
 *Penjelasan Output:* Seluruh 13 kontrol hardening di `verify-hardening.sh` berstatus `[PASS]`, dan file inspeksi JSON berhasil diekspor ke `reports/`.
@@ -1092,6 +1100,7 @@ docker image inspect pens-web:1.0 \
 ```
 
 **Bukti Output Konfigurasi Runtime & Image Efektif:**
+
 ![Output Inspect Konfigurasi Runtime dan Image](images/negative_test_hardening_output.png)
 
 *Penjelasan Output:* `app-image-config.json` mengonfirmasi `User: "10001:10001"` dan `Healthcheck`, sedangkan `app-hostconfig.json` mengonfirmasi `CapDrop: ["ALL"]`, `ReadonlyRootfs: true`, `no-new-privileges:true`, `Tmpfs /tmp`, `Memory: 268435456`, dan `NanoCpus: 500000000`.
@@ -1122,6 +1131,7 @@ sha256sum --check reports/SHA256SUMS
 ```
 
 **Bukti Eksekusi Trivy, SBOM, dan Security Gate:**
+
 ![Trivy SBOM dan Security Gate](images/trivy_sbom.png)
 
 *Penjelasan Output:* Trivy v0.74.0 memindai image `sha256:deed05...` dan menghentikan proses dengan status `BLOCKED` karena terdeteksi temuan `HIGH` yang memiliki perbaikan (sehingga `SHA256SUMS` belum dibuat).
@@ -1157,6 +1167,7 @@ Hasil yang diharapkan adalah `HTTP 401`. Setelah gate lulus:
 ```
 
 **Bukti Eksekusi Uji Akses Anonim (HTTP 401) dan Push Registry:**
+
 ![Uji dan Mengisi Private Registry](images/uji_dan_mengisi_registry.png)
 
 *Penjelasan Output:* Akses anonim ke `/v2/` ditolak dengan `HTTP 401`, dan `push-registry.sh` menolak push (`[BLOCKED]`) karena image belum lulus security gate.
@@ -1198,6 +1209,7 @@ docker run --rm -i \
 ```
 
 **Bukti Eksekusi Verifikasi Secret Tidak Masuk Image:**
+
 ![Membuktikan Secret Tidak Masuk Image](images/membuktikan_secret_tidak_masuk_image.png)
 
 *Penjelasan Output:* Kedua pengujian mengembalikan `[PASS]`, membuktikan nilai secret aktif tidak ditemukan pada history maupun filesystem image `pens-web:1.0`.
