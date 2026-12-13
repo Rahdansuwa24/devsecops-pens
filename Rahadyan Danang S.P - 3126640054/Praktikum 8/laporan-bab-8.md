@@ -920,7 +920,9 @@ docker compose config --quiet
 
 **Bukti Eksekusi:**
 ![Izin Eksekusi dan Validasi Statis](images/izin_eksekusi_dan_validasi_statis.png)
+
 *Penjelasan Output:* Seluruh perintah `chmod +x`, `bash -n`, `py_compile`, dan `docker compose config --quiet` selesai tanpa pesan galat (exit code `0`), menandakan tidak ada kesalahan sintaks pada skrip maupun konfigurasi.
+
 *Makna Output:* Seluruh artefak IaC dan otomasi valid secara statis sehingga aman untuk dieksekusi ke tahap pembuatan secret dan container tanpa risiko kegagalan akibat salah sintaks.
 
 Validasi struktur Dockerfile dan Compose dengan Trivy dilakukan kembali setelah image dibangun karena database pemeriksaan Trivy dapat berubah.
@@ -945,8 +947,11 @@ chmod 444 secrets/app_secret.txt
 
 **Bukti Eksekusi Pembuatan Secret, Sertifikat, dan Akun Registry:**
 ![Pembuatan Secret dan Aset Registry 1](images/secret_certificate_registry_1.png)
+
 ![Pembuatan Secret dan Aset Registry 2](images/secret_certificate_registry_2.png)
+
 *Penjelasan Output:* Secret acak `app_secret.txt` berhasil dibuat, lalu `generate-registry-assets.sh` menarik `httpd:2.4-alpine` dan menghasilkan sertifikat serta `htpasswd` bcrypt (`[PASS]`, berlaku 365 hari untuk `localhost`).
+
 *Makna Output:* Aset kriptografis dan kredensial registry terbentuk dengan standar modern (entropy tinggi dan hash bcrypt) tanpa meninggalkan plaintext password di skrip maupun argumen proses.
 
 Periksa mode akhir:
@@ -959,7 +964,9 @@ stat -c '%a %n' secrets secrets/app_secret.txt \
 
 **Bukti Verifikasi Mode File:**
 ![Verifikasi Mode File Aset Registry dan Secret](images/secret_certificate_registry_verif.png)
+
 *Penjelasan Output:* Seluruh direktori induk (`secrets`, `registry`, `registry/certs`, `registry/auth`) bermode `700`, `domain.crt` bermode `644`, dan file sensitif (`app_secret.txt`, `domain.key`, `htpasswd`) bermode `444`.
+
 *Makna Output:* Akun lain di host terblokir oleh izin direktori `700`, sementara proses non-root/tanpa capability `DAC_OVERRIDE` di dalam container tetap dapat membaca file sensitif (`444`) melalui bind mount per file.
 
 Hasil yang diharapkan: direktori `700`, `domain.crt` `644`, serta `app_secret.txt`, `domain.key`, dan `htpasswd` `444`.
@@ -978,7 +985,9 @@ openssl x509 \
 
 **Bukti Verifikasi SAN dan Masa Berlaku Sertifikat:**
 ![Verifikasi SAN dan Masa Berlaku Sertifikat](images/secret_certificate_registry_SAN.png)
+
 *Penjelasan Output:* Sertifikat self-signed (`CN=localhost, O=DevSecOps Lab`) berlaku 1 tahun (`Dec 1 2026`–`Dec 1 2027 GMT`) dengan SAN `DNS:localhost, IP Address:127.0.0.1`.
+
 *Makna Output:* Identitas sertifikat cocok dengan alamat registry loopback (`localhost` / `127.0.0.1`) sehingga klien HTTPS modern (`curl`) dapat memvalidasi kesesuaian hostname saat menggunakan CA lab.
 
 ### Penjelasan Detail Kotak Perintah C
@@ -1001,7 +1010,9 @@ docker info --format '{{json .RegistryConfig.InsecureRegistryCIDRs}}'
 
 **Bukti Eksekusi:**
 ![Validasi TLS Docker Engine](images/validasi_tls.png)
+
 *Penjelasan Output:* Output `["::1/128","127.0.0.0/8"]` membuktikan Docker Engine menganggap loopback sebagai *insecure registry*, sehingga validasi TLS harus dibuktikan lewat `curl` pada langkah F.
+
 *Makna Output:* Keberhasilan `docker push`/`pull` ke `localhost:5000` tidak boleh dijadikan bukti trust chain TLS; pembuktian validasi sertifikat wajib dilakukan terpisah menggunakan klien yang memeriksa CA (`curl`).
 
 Bila keluaran memuat `127.0.0.0/8`, push dan pull ke `localhost:5000` **bukan** bukti bahwa Docker memvalidasi sertifikat registry. Pada lab ini, validasi TLS dibuktikan dengan dua uji klien: `curl --cacert registry/certs/domain.crt` berhasil, dan `curl` tanpa CA lab gagal dengan exit code 60. Kedua uji dijalankan oleh `verify-hardening.sh`. Karena itu, lab ini tidak memerlukan penyalinan CA ke trust store Docker maupun restart daemon.
@@ -1024,7 +1035,9 @@ docker compose ps
 
 **Bukti Build dan Status Service:**
 ![Build Project dan Status Container](images/build_project.png)
+
 *Penjelasan Output:* Image `pens-web:1.0` selesai dibangun, lalu `app` dan `registry` berjalan pada port loopback (`127.0.0.1:8088` dan `127.0.0.1:5000`) dengan status `bab-8-app-1` `Up (healthy)`.
+
 *Makna Output:* Konfigurasi hardening di Dockerfile dan Compose (multi-stage, non-root, read-only, cap_drop, serta jaringan terpisah) tidak mengganggu fungsi layanan dan healthcheck berjalan normal.
 
 Verifikasi response aplikasi:
@@ -1037,7 +1050,9 @@ curl --fail --silent --show-error \
 
 **Bukti Verifikasi Response Aplikasi:**
 ![Validasi Response Aplikasi](images/build_project_validasi.png)
+
 *Penjelasan Output:* Endpoint `/` mengembalikan `uid: 10001`, `gid: 10001`, `secret_ready: true`, dan `status: "running"`.
+
 *Makna Output:* Proses aplikasi terbukti berjalan sebagai user non-root (UID/GID `10001`) dan berhasil membaca secret runtime dari `/run/secrets/app_secret` tanpa mengekspos nilainya.
 
 Output harus menunjukkan `uid` dan `gid` bernilai `10001`, serta `secret_ready` bernilai `true`. Bila `secret_ready` bernilai `false`, periksa mode `secrets/app_secret.txt` pada Kotak Perintah C sebelum mengubah konfigurasi lain.
@@ -1059,7 +1074,9 @@ Output harus menunjukkan `uid` dan `gid` bernilai `10001`, serta `secret_ready` 
 
 **Bukti Eksekusi Negative Test Hardening:**
 ![Negative Test Hardening](images/negative_test_hardening.png)
+
 *Penjelasan Output:* Seluruh 13 kontrol hardening di `verify-hardening.sh` berstatus `[PASS]`, dan file inspeksi JSON berhasil diekspor ke `reports/`.
+
 *Makna Output:* Seluruh batas isolasi (rootfs read-only, zero capabilities, seccomp, NoNewPrivs, batas resource, tanpa Docker socket, serta penolakan TLS tanpa CA) terbukti aktif dan efektif menahan skenario pelanggaran.
 
 Periksa konfigurasi runtime efektif sebagai evidence tambahan:
@@ -1076,7 +1093,9 @@ docker image inspect pens-web:1.0 \
 
 **Bukti Output Konfigurasi Runtime & Image Efektif:**
 ![Output Inspect Konfigurasi Runtime dan Image](images/negative_test_hardening_output.png)
+
 *Penjelasan Output:* `app-image-config.json` mengonfirmasi `User: "10001:10001"` dan `Healthcheck`, sedangkan `app-hostconfig.json` mengonfirmasi `CapDrop: ["ALL"]`, `ReadonlyRootfs: true`, `no-new-privileges:true`, `Tmpfs /tmp`, `Memory: 268435456`, dan `NanoCpus: 500000000`.
+
 *Makna Output:* Menjadi bukti audit objektif (*ground truth*) langsung dari Docker daemon bahwa deklarasi hardening di `compose.yaml` dan `Dockerfile` benar-benar diterapkan pada runtime container.
 
 ### Penjelasan Detail Kotak Perintah F
@@ -1104,7 +1123,9 @@ sha256sum --check reports/SHA256SUMS
 
 **Bukti Eksekusi Trivy, SBOM, dan Security Gate:**
 ![Trivy SBOM dan Security Gate](images/trivy_sbom.png)
+
 *Penjelasan Output:* Trivy v0.74.0 memindai image `sha256:deed05...` dan menghentikan proses dengan status `BLOCKED` karena terdeteksi temuan `HIGH` yang memiliki perbaikan (sehingga `SHA256SUMS` belum dibuat).
+
 *Makna Output:* *Security gate* berfungsi sesuai rancangan (*fail-closed*): image yang masih memiliki CVE `HIGH`/`CRITICAL` *fixable* otomatis ditolak untuk dipromosikan ke tahap distribusi sebelum paket OS/dependensinya diperbarui.
 
 Jika gate berstatus `BLOCKED`, jangan mengubah status secara manual. Perbarui base image atau dependency, bangun ulang image, dokumentasikan triage, lalu ulangi pemindaian.
@@ -1137,7 +1158,9 @@ Hasil yang diharapkan adalah `HTTP 401`. Setelah gate lulus:
 
 **Bukti Eksekusi Uji Akses Anonim (HTTP 401) dan Push Registry:**
 ![Uji dan Mengisi Private Registry](images/uji_dan_mengisi_registry.png)
+
 *Penjelasan Output:* Akses anonim ke `/v2/` ditolak dengan `HTTP 401`, dan `push-registry.sh` menolak push (`[BLOCKED]`) karena image belum lulus security gate.
+
 *Makna Output:* Membuktikan dua kontrol sekaligus: private registry tidak mengizinkan akses tanpa autentikasi, dan skrip distribusi menegakkan *policy enforcement* dengan menolak mengunggah image yang gagal gate.
 
 Registry API tetap memakai path `/v2/` karena Distribution Registry 3 mempertahankan kompatibilitas Docker Registry HTTP API V2.
@@ -1176,7 +1199,9 @@ docker run --rm -i \
 
 **Bukti Eksekusi Verifikasi Secret Tidak Masuk Image:**
 ![Membuktikan Secret Tidak Masuk Image](images/membuktikan_secret_tidak_masuk_image.png)
+
 *Penjelasan Output:* Kedua pengujian mengembalikan `[PASS]`, membuktikan nilai secret aktif tidak ditemukan pada history maupun filesystem image `pens-web:1.0`.
+
 *Makna Output:* Menjamin secret tidak pernah ikut ter-bake ke dalam layer build maupun direktori statis image, sehingga aman didistribusikan ke registry tanpa membocorkan kredensial runtime.
 
 PASS membuktikan nilai secret aktif tidak tertanam pada history image maupun direktori aplikasi, dependency, dan konfigurasi. Uji ini tidak mencakup file yang tidak dapat dibaca UID 10001 dan belum membuktikan seluruh riwayat build bebas secret; laporan secret scanner dan audit build context tetap diperlukan.
